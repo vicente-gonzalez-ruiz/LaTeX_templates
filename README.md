@@ -5,7 +5,10 @@ LaTeX templates for tex4ht
 
 Add:
 
+	export BIBS=$HOME/bibs
+	export MAKEFILE_TEMPLATES=$HOME/Makefile_templates
 	export LATEX_TEMPLATES=$HOME/LaTeX_templates
 
-to the ~/.basshrc file.
+
+to your ~/.profile file.
 
