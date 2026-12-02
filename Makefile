@@ -7,10 +7,11 @@ BIBINPUTS += ".:$(BIBS):$(LATEX_TEMPLATES)"
 #TEXINPUTS = ".:$(HOME)/LaTeX_templates:"$(shell find . -name "??-*" -type d | xargs printf "%s:")$(shell find . -name "??-*" -type l | xargs printf "%s:")
 TEXINPUTS = ".:$(LATEX_TEMPLATES):"
 DEPS := $(wildcard *.tex)
+MAKEFILE_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 
 index.pdf:	texput.tex $(DEPS) ~/repos/bibs
 	@echo $(DEPS)
-	@echo -e "\e[91mCompiling index.tex\e[0m"
+	@echo -e "\e[91mCompiling index.tex with $(MAKEFILE_DIR)/Makefile\e[0m"
 	if [ -d "graphics" ]; \
 	then \
 		make -C graphics; \
